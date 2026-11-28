@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digistore24x7 – Website Prototype v4</title>
+<style>
+/* ===== BRAND TOKENS – set to the exact hex codes of the live site/logo ===== */
+:root{--brand:#1d4ed8;--brand-d:#1e3a8a;--accent:#f59e0b;--bg:#f5f6fa;--card:#fff;--text:#1a1d2e;--muted:#6b7280;--line:#e5e7eb;--ok:#16a34a;--red:#e11d48;--r:10px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+a{color:inherit;text-decoration:none;cursor:pointer}button{font:inherit;cursor:pointer;border:0}
+img{max-width:100%;display:block}
+.w{max-width:1200px;margin:auto;padding:0 18px}
+.top{background:var(--brand-d);color:#fff;font-size:.8rem;padding:6px 0;text-align:center}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd{display:flex;align-items:center;gap:18px;height:68px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--brand);font-size:1.1rem}.logo img{height:40px}
+.sb{flex:1;display:flex;max-width:520px}.sb input{flex:1;padding:10px 14px;border:1px solid var(--line);border-right:0;border-radius:8px 0 0 8px;background:var(--bg);color:var(--text)}
+.sb button{background:var(--brand);color:#fff;padding:0 16px;border-radius:0 8px 8px 0}
+.ic{display:flex;gap:6px;margin-left:auto}.ic a{position:relative;padding:8px 10px;border-radius:8px;font-size:.85rem;text-align:center}.ic a:hover{background:var(--bg)}
+.ic i{font-style:normal;font-size:1.2rem;display:block}.ic b{position:absolute;top:0;right:2px;background:var(--accent);color:#000;font-size:.65rem;border-radius:99px;padding:0 6px}
+nav{background:var(--card);border-bottom:1px solid var(--line)}nav .w{display:flex;gap:4px;flex-wrap:wrap}
+nav a{padding:12px 14px;font-weight:600;font-size:.92rem;color:var(--text);border-bottom:3px solid transparent}nav a:hover,nav a.on{color:var(--brand);border-color:var(--brand)}
+.hero{background:linear-gradient(120deg,var(--brand-d),var(--brand));color:#fff;padding:54px 0}
+.hero .w{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15}.hero p{margin:14px 0 22px;opacity:.92}
+.hero .imgs{display:flex;gap:12px;justify-content:center}.hero .imgs img{height:210px;border-radius:8px;box-shadow:0 10px 30px #0006}
+.btn{display:inline-block;background:var(--accent);color:#111;padding:11px 24px;border-radius:8px;font-weight:700}
+.btn.p{background:var(--brand);color:#fff}.btn.o{background:none;border:1px solid var(--line);color:var(--text)}.btn.full{width:100%;text-align:center}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:22px auto}
+.feat div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;font-size:.88rem}.feat b{display:block}
+section.s{padding:30px 0}h2{font-size:1.45rem;margin-bottom:14px}.sec{display:flex;justify-content:space-between;align-items:baseline}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 8px;text-align:center;font-weight:600;font-size:.9rem}.cat:hover{border-color:var(--brand);color:var(--brand)}.cat i{font-style:normal;font-size:1.6rem;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;position:relative}
+.pc .im{height:210px;background:#fff;display:grid;place-items:center;padding:10px;border-bottom:1px solid var(--line)}.pc .im img{max-height:190px;object-fit:contain}
+.pc .b{padding:12px;display:flex;flex-direction:column;gap:4px;flex:1}.pc small{color:var(--muted);font-size:.72rem;text-transform:uppercase}
+.pc h3{font-size:.95rem;line-height:1.3}.st{color:var(--accent);font-size:.8rem}
+.pr{display:flex;gap:8px;align-items:baseline;margin-top:auto}.pr b{font-size:1.2rem;color:var(--brand)}.pr s{color:var(--muted);font-size:.82rem}
+.tag{position:absolute;top:8px;left:8px;background:var(--red);color:#fff;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:99px}
+.wh{position:absolute;top:6px;right:8px;background:var(--card);border-radius:50%;width:32px;height:32px;box-shadow:0 1px 4px #0003;font-size:1rem}.wh.on{color:var(--red)}
+.pc .btn{margin-top:8px;text-align:center;padding:9px;font-size:.9rem}
+.two{display:grid;grid-template-columns:240px 1fr;gap:22px}.side{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;height:fit-content}
+.side a{display:block;padding:7px 8px;border-radius:6px;font-size:.9rem}.side a:hover,.side a.on{background:var(--bg);color:var(--brand);font-weight:600}
+.pd{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.pd .im{display:grid;place-items:center;padding:10px}.pd .im img{max-height:420px}
+.crumb{font-size:.85rem;color:var(--muted);margin-bottom:12px}.crumb a:hover{color:var(--brand)}
+.bg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.bl{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}.bl img{height:180px;width:100%;object-fit:cover;background:var(--line)}.bl div{padding:14px}.bl small{color:var(--muted)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.auth{max-width:430px;margin:30px auto}.tabs{display:flex;margin-bottom:16px;border-bottom:1px solid var(--line)}.tabs a{flex:1;text-align:center;padding:10px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent}.tabs a.on{color:var(--brand);border-color:var(--brand)}
+label{font-size:.85rem;font-weight:600}input,textarea,select{width:100%;padding:10px 12px;margin:4px 0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.row img{height:60px;width:60px;object-fit:contain}
+.lay{display:grid;grid-template-columns:1.6fr 1fr;gap:20px}.q button{width:28px;height:28px;border-radius:6px;background:var(--bg)}
+.pay{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.pay a{border:2px solid var(--line);border-radius:8px;text-align:center;padding:9px 2px;font-size:.82rem}.pay a.on{border-color:var(--brand);color:var(--brand);font-weight:700}
+.note{background:var(--bg);border-radius:8px;padding:10px;font-size:.82rem;color:var(--muted)}.ok{color:var(--ok)}
+.dl{display:inline-block;background:var(--brand);color:#fff;padding:5px 12px;border-radius:6px;font-size:.8rem}
+footer{background:var(--brand-d);color:#cfd6f5;margin-top:40px;padding:34px 0 16px;font-size:.88rem}
+footer .g{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:20px}footer h4{color:#fff;margin-bottom:8px}footer a{display:block;padding:2px 0}footer a:hover{color:#fff}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 20px;border-radius:99px;opacity:0;transition:.3s;z-index:99;pointer-events:none}.toast.show{opacity:1}
+@media(max-width:800px){.hero .w,.two,.pd,.lay,footer .g{grid-template-columns:1fr}.hero .imgs{display:none}.sb{display:none}.ic span{display:none}}
+
+/* V4 responsive and interaction refinements */
+body{overflow-wrap:anywhere} main{min-height:45vh} .w{width:100%} .hd{height:auto;min-height:72px;padding-block:10px}.sb{min-width:0}.sb input{min-width:0;margin:0}.sb button{min-height:44px}.logo{flex-shrink:0}.logo img{max-width:160px;object-fit:contain}.ic a{min-width:44px}.btn,.dl{display:inline-flex;align-items:center;justify-content:center;min-height:44px;line-height:1.3;text-align:center;vertical-align:middle;gap:6px}.btn{margin-block:4px}.btn.full{display:flex}.btn:hover,.dl:hover{filter:brightness(.94)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}.wh{width:44px;height:44px}.pc .b{gap:8px}.pc h3{min-height:2.6em}.pc .btn{margin-top:8px}.pc .im img{width:100%;height:190px;object-fit:contain}.grid,.bg,.cats{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}.cats{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))}.bg{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}.two,.lay,.pd,.hero .w{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.two{grid-template-columns:240px minmax(0,1fr)}.lay{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.hero .imgs img{min-width:0;width:30%;object-fit:contain}.row>*{min-width:0}.row img{flex-shrink:0}.row a[onclick]{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}.box{min-width:0}.auth{width:calc(100% - 36px)}.pay a{min-height:44px;display:grid;place-items:center}.check{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.check input{width:auto;margin:0}.toast{max-width:calc(100% - 24px);width:max-content;text-align:center}.back{display:inline-block;margin-right:14px;color:var(--brand);font-weight:600}.sec{gap:12px;flex-wrap:wrap}.note a,.check a{color:var(--brand);text-decoration:underline}footer a{min-height:32px}.st{color:#a16207}
+@media(max-width:900px){.hd{flex-wrap:wrap;gap:8px}.sb{display:flex;order:3;flex-basis:100%;max-width:none}.ic span{display:none}.two,.lay,.pd,.hero .w{grid-template-columns:minmax(0,1fr)}.hero .imgs{display:flex}.hero .imgs img{height:150px}.side{display:flex;flex-wrap:wrap;gap:4px}.side b{width:100%}.side a{min-height:40px}.hero{padding:30px 0}nav .w{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}nav a{white-space:nowrap;flex-shrink:0}footer .g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.w{padding-inline:12px}.top{font-size:.72rem;padding-inline:8px}.logo{font-size:.95rem}.logo img{max-width:120px;height:34px}.ic{gap:0}.ic a{padding:6px;min-width:40px}.box,.pd{padding:16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pc .im{height:145px;padding:6px}.pc .im img{height:130px}.pc .b{padding:9px}.pc h3{font-size:.85rem;min-height:0}.pc .btn{padding:8px 4px;font-size:.8rem}.pr{flex-wrap:wrap;gap:5px}.pr b{font-size:1rem}.pay{grid-template-columns:repeat(2,minmax(0,1fr))}.row{flex-wrap:wrap;gap:8px}.row img{width:48px;height:48px}.hero .imgs img{height:115px}.feat{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.feat div{padding:10px}footer .g{gap:16px}.auth{width:calc(100% - 24px)}h2{font-size:1.25rem}}
+@media(max-width:350px){.grid,.feat,footer .g{grid-template-columns:1fr}.logo{flex-shrink:1}.ic a{min-width:36px}.hero .btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="top">Instant email delivery on every order · Secure payments · 24×7 support: support@digistore24x7.com</div>
+<header><div class="w hd">
+  <a class="logo" href="#/"><img src="images/logo.webp" alt="Digistore24x7" onload="this.nextElementSibling.style.display='none'" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='https://digistore24x7.com/wp-content/uploads/2025/04/2-removebg-preview.webp'}else{this.remove()}"><span>Digistore24x7</span></a>
+  <form class="sb" onsubmit="event.preventDefault();location.hash='#/products?q='+encodeURIComponent(this.q.value)"><input aria-label="Search products" name="q" placeholder="Search e-books, courses, templates…"><button>Search</button></form>
+  <div class="ic">
+    <a href="#/account"><i>👤</i><span id="un">Login</span></a>
+    <a href="#/wishlist"><i>♡</i><span>Wishlist</span><b id="wc">0</b></a>
+    <a href="#/cart"><i>🛒</i><span>Cart</span><b id="cc">0</b></a>
+  </div>
+</div></header>
+<nav><div class="w" id="nav"></div></nav>
+<main id="app"></main>
+<footer><div class="w"><div class="g">
+  <div><h4>Digistore24x7</h4>Essential digital products &amp; services at affordable prices.<br><br>B2202, ITower Exente, Hosur Road, Electronic City, Bengaluru 560100<br><a href="https://wa.me/919836306669" target="_blank" rel="noopener">WhatsApp: +91 9836306669</a></div>
+  <div><h4>Shop</h4><a href="#/products">All products</a><a href="#/products?c=E-Books">E-Books</a><a href="#/products?c=Courses">Courses</a><a href="#/products?c=Graphics">Graphics</a></div>
+  <div><h4>Account</h4><a href="#/account">My account</a><a href="#/wishlist">Wishlist</a><a href="#/cart">Cart</a><a href="#/account">Track order</a></div>
+  <div><h4>Company</h4><a href="#/about">About us</a><a href="#/blog">Blog</a><a href="#/contact">Contact us</a><a href="#/terms">Terms &amp; Privacy</a></div>
+</div><p style="margin-top:20px;opacity:.7">© 2026 Digistore24x7 · Prototype for client review – sample data; payments, authentication and email are simulated</p></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const U="https://digistore24x7.com/wp-content/uploads/";
+const P=[
+{id:1,n:"Artificial Intelligence Profit Masterclass",c:"E-Books",p:99,o:499,i:"2025/07/AI-profit-300x470.webp",d:"How to use AI to make income online: freelancing, faceless YouTube channels, copywriting, AI blogs, affiliate income, websites and text-to-audio."},
+{id:2,n:"Deep Dive to Brain Reset",c:"E-Books",p:9,o:29,i:"2025/07/ebook-medium-1-300x406.webp",d:"A practical e-book on resetting habits, focus and mindset."},
+{id:3,n:"Kindergarten Genius",c:"Kids' Corner",p:29,o:199,i:"2025/07/kindergarten-genius-l-300x233.webp",d:"Early-learning activities and resources for young children."},
+{id:4,n:"Gain Emotional Intelligence",c:"E-Books",p:3,o:7,i:"2025/07/ebook-medium-300x406.webp",d:"Understand and manage emotions at work and in life."},
+{id:5,n:"Bitcoin for Profit",c:"E-Books",p:99,o:299,i:"2025/07/Bitcoin-for-Profit-E-Book-Design-scaled-300x389.webp",d:"A beginner guide to understanding the Bitcoin market."},
+{id:6,n:"Ultimate Trading Resources",c:"Trading Resources",p:149,o:599,i:"2025/03/1-removebg-preview-1-300x300.webp",d:"Trading books, strategies and tools in one bundle."},
+{id:7,n:"17+ E-Books for Spoken English",c:"Courses",p:19,o:299,i:"2025/03/ebook-300x279.webp",d:"Improve fluency and confidence with a bundle of spoken-English e-books."},
+{id:8,n:"Best Infographics Kit",c:"Courses",p:1,o:1499,i:"2025/03/3-300x300-1.webp",d:"Ready-to-edit infographic templates and elements."},
+{id:9,n:"Video Editing Assets Bundle",c:"Video",p:199,o:999,i:"2025/03/video-1-300x317.webp",d:"Transitions, overlays, presets and effects for video editors."},
+{id:10,n:"Tested AI Prompts Pack",c:"AI Prompts",p:49,o:499,i:"2025/03/15-300x300.png",d:"A pack of tested prompts for content, business and study."},
+{id:11,n:"Best MS Office Kit Bundle",c:"Courses",p:99,o:999,i:"2025/03/office_kit-300x317.webp",d:"Word, Excel and PowerPoint learning and template kit."},
+{id:12,n:"Beautiful 3000 AI Images Collection",c:"Graphics",p:29,o:499,i:"2025/03/17-300x300.png",d:"A large collection of AI-generated images for design and content."},
+{id:13,n:"Useful Ebooks Bundle",c:"E-Books",p:19,o:299,i:"2025/03/32-300x300.png",d:"A mixed bundle of useful e-books."},
+{id:14,n:"Pre-Written Articles Bundle",c:"Article",p:99,o:499,i:"2025/03/unnamed-2-300x300.png",d:"A huge quantity of ready-to-use articles."},
+{id:15,n:"IIT JEE NEET Preparation Bundle",c:"Courses",p:2,o:499,i:"2025/03/ViziVanguard_OTO2-1-300x317.webp",d:"Study material bundle for JEE and NEET aspirants."},
+{id:16,n:"Best Cartoon Stories Bundle",c:"Video",p:49,o:246,i:"2025/03/cartoon-300x317.webp",d:"Kid-friendly cartoon story videos."},
+{id:17,n:"Beautiful Landing Pages Bundle",c:"WordPress",p:39,o:299,i:"2025/03/lp-300x317.webp",d:"Professionally designed landing page templates."}
+];
+const CATS=[["E-Books","📚"],["Courses","🎓"],["Graphics","🎨"],["Video","🎬"],["AI Prompts","✨"],["Kids' Corner","🧸"],["Trading Resources","📈"],["Article","📝"],["WordPress","🌐"]];
+const BLOG=[
+{id:1,t:"All about PLR and MRR Products",i:"2025/04/JEfSsJqOS0G2LoFPDuDVTA.webp",x:"Understanding Private Label Rights and Master Resell Rights can be a game-changer for entrepreneurs. Learn the differences, benefits and how to use them well."},
+{id:2,t:"AI Prompts for Writers: 7 Prompts to Beat Writer's Block",i:"",x:"What is an AI prompt, really? Seven practical prompts to get unstuck and keep writing."},
+{id:3,t:"Exploring Modern Digital Products Trends",i:"",x:"In an increasingly digital world, the landscape of products is changing fast. Here are the trends to watch."},
+{id:4,t:"How do I create my first digital product with no experience",i:"",x:"Understand digital products, the kinds that sell, and the steps to launch your first one."},
+{id:5,t:"Digital Products: Your Path to Passive Income and Online Success",i:"",x:"Why digital products are a scalable path to online income, and how to start."}
+];
+const S=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const V=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let cart=S("cart",[]),wish=S("wish",[]),user=S("user",null),orders=S("orders",[]),payM="Card";
+const $=id=>document.getElementById(id), gp=id=>P.find(x=>x.id==id);
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800)};
+const star="★★★★★";
+/* ===== IMAGE HANDLING: 1) images/<file> next to this HTML  2) live site URL  3) generated cover art ===== */
+const GR={"E-Books":["#1d4ed8","#60a5fa"],"Courses":["#7c3aed","#c4b5fd"],"Graphics":["#0891b2","#67e8f9"],"Video":["#be123c","#fda4af"],"AI Prompts":["#9333ea","#f0abfc"],"Kids' Corner":["#ea580c","#fcd34d"],"Trading Resources":["#047857","#6ee7b7"],"Article":["#334155","#94a3b8"],"WordPress":["#0f766e","#5eead4"]};
+const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+function cover(x){const g=GR[x.c]||["#1d4ed8","#60a5fa"];const ws=x.n.split(" "),ln=[];let c="";
+ ws.forEach(w=>{if((c+" "+w).trim().length>15){ln.push(c);c=w}else c=(c+" "+w).trim()});ln.push(c);
+ const t=ln.slice(0,5).map((l,i)=>`<text x="150" y="${150+i*34}" text-anchor="middle" font-family="Arial" font-weight="700" font-size="27" fill="#fff">${esc(l)}</text>`).join("");
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${g[0]}"/><stop offset="1" stop-color="${g[1]}"/></linearGradient></defs><rect width="300" height="400" rx="14" fill="url(#g)"/><rect x="14" y="14" width="272" height="372" rx="10" fill="none" stroke="#fff" stroke-opacity=".5"/><text x="150" y="56" text-anchor="middle" font-family="Arial" font-size="13" letter-spacing="3" fill="#fff" fill-opacity=".9">DIGISTORE24X7</text>${t}<rect x="90" y="340" width="120" height="26" rx="13" fill="#fff" fill-opacity=".92"/><text x="150" y="358" text-anchor="middle" font-family="Arial" font-weight="700" font-size="13" fill="${g[0]}">${esc(x.c.toUpperCase())}</text></svg>`;
+ return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)}
+function im(x){const f=x.i.split("/").pop();return `<img src="images/${f}" alt="${x.n}" data-id="${x.id}" data-s="0" onerror="fb(this)">`}
+function fb(e){const x=gp(e.dataset.id);if(e.dataset.s==="0"){e.dataset.s="1";e.src=U+x.i}else{e.onerror=null;e.src=cover(x)}}
+function bim(b){const f=b.i?b.i.split("/").pop():"";const bg=`data:image/svg+xml;charset=utf-8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 180"><defs><linearGradient id="g"><stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs><rect width="400" height="180" fill="url(#g)"/><text x="200" y="98" text-anchor="middle" font-family="Arial" font-weight="700" font-size="26" fill="#fff">BLOG</text></svg>')}`;
+ return f?`<img src="images/${f}" alt="" onerror="this.onerror=null;this.src='${bg}'">`:`<img src="${bg}" alt="">`}
+
+function card(x){const on=wish.includes(x.id);return `<div class="pc"><span class="tag">-${Math.round(100-x.p/x.o*100)}%</span>
+<button class="wh ${on?'on':''}" onclick="tw(${x.id})">${on?'♥':'♡'}</button>
+<a class="im" href="#/product/${x.id}">${im(x)}</a>
+<div class="b"><small>${x.c}</small><a href="#/product/${x.id}"><h3>${x.n}</h3></a><div class="st">${star}</div>
+<div class="pr"><b>$${x.p}</b><s>$${x.o}</s></div><a class="btn" onclick="ac(${x.id})">Add to cart</a></div></div>`}
+function tw(id){wish=wish.includes(id)?wish.filter(x=>x!=id):[...wish,id];V("wish",wish);toast(wish.includes(id)?"Added to wishlist":"Removed from wishlist");route(false)}
+function ac(id){if(cart.includes(id)){toast("Already in your cart");return}cart.push(id);V("cart",cart);toast("Added to cart");badges()}
+function rc(id){cart=cart.filter(x=>x!=id);V("cart",cart);route()}
+const tot=()=>cart.reduce((s,i)=>s+gp(i).p,0);
+function badges(){$("cc").textContent=cart.length;$("wc").textContent=wish.length;$("un").textContent=user?user.name.split(" ")[0]:"Login"}
+function nav(p){const l=[["#/","Home"],["#/products","Products"],["#/blog","Blog"],["#/account","My Account"],["#/wishlist","Wishlist"],["#/cart","Cart"],["#/contact","Contact Us"]];
+ $("nav").innerHTML=l.map(([h,t])=>`<a href="${h}" class="${('#/'+p)===h||(p===''&&h==='#/')?'on':''}">${t}</a>`).join("")}
+function crumb(a){return `<div class="crumb"><a href="#/">Home</a> / ${a}</div>`}
+const R={
+"":()=>`<div class="hero"><div class="w"><div><h1>Digital products, delivered the moment you pay.</h1><p>E-books, courses, templates and AI prompt packs at affordable prices. Secure checkout, instant email delivery and a personal download library.</p><a class="btn" href="#/products">Shop now</a> <a class="btn o" style="color:#fff;border-color:#fff8" href="#/blog">Read our blog</a></div>
+<div class="imgs">${[1,5,12].map(i=>`${im(gp(i))}`).join("")}</div></div></div>
+<div class="w"><div class="feat"><div><b>⚡ Instant delivery</b>Email + library in seconds</div><div><b>🔒 Secure checkout</b>Cards, UPI, PayPal</div><div><b>↩ Refund policy</b>Clear and shown at checkout</div><div><b>💬 24×7 support</b>WhatsApp &amp; email</div></div>
+<section class="s"><h2>Browse by category</h2><div class="cats">${CATS.map(([c,e])=>`<a class="cat" href="#/products?c=${encodeURIComponent(c)}"><i>${e}</i>${c}</a>`).join("")}</div></section>
+<section class="s"><div class="sec"><h2>Latest arrivals</h2><a href="#/products" style="color:var(--brand)">View all →</a></div><div class="grid">${P.slice(0,4).map(card).join("")}</div></section>
+<section class="s"><h2>Best selling products</h2><div class="grid">${P.slice(4,12).map(card).join("")}</div></section>
+<section class="s"><div class="sec"><h2>From our blog</h2><a href="#/blog" style="color:var(--brand)">All posts →</a></div>${blogGrid(3)}</section></div>`,
+products:q=>{const c=q.get("c"),s=(q.get("q")||"").toLowerCase();const L=P.filter(x=>(!c||x.c===c)&&x.n.toLowerCase().includes(s));
+ return `<div class="w" style="padding-top:20px">${crumb("Products"+(c?" / "+esc(c):""))}<div class="two"><div class="side"><b>Categories</b><a href="#/products" class="${!c?'on':''}">All products</a>${CATS.map(([k])=>`<a href="#/products?c=${encodeURIComponent(k)}" class="${c===k?'on':''}">${k}</a>`).join("")}</div>
+ <div><h2>${esc(c||"All products")} <small style="color:var(--muted);font-weight:400">(${L.length})</small></h2><div class="grid">${L.map(card).join("")||"<p>No products found.</p>"}</div></div></div></div>`},
+product:id=>{const x=gp(id);if(!x)return R["404"]();return `<div class="w" style="padding-top:20px">${crumb(`<a href="#/products?c=${encodeURIComponent(x.c)}">${x.c}</a> / ${x.n}`)}
+ <div class="pd"><div class="im">${im(x)}</div><div><h2>${x.n}</h2><div class="st">${star} <span style="color:var(--muted)">(0 reviews)</span></div>
+ <div class="pr" style="margin:10px 0"><b style="font-size:1.8rem">$${x.p}</b><s>$${x.o}</s><span class="ok">Save ${Math.round(100-x.p/x.o*100)}%</span></div><p>${x.d}</p><br>
+ <p class="note">✔ Instant digital download · ✔ Emailed after payment · ✔ Stored in My Account</p><br>
+ <a class="btn" onclick="ac(${x.id})">Add to cart</a> <a class="btn p" onclick="ac(${x.id});location.hash='#/checkout'">Buy now</a> <a class="btn o" onclick="tw(${x.id})">${wish.includes(x.id)?'♥ In wishlist':'♡ Wishlist'}</a></div></div>
+ <section class="s"><h2>Related products</h2><div class="grid">${P.filter(y=>y.c===x.c&&y.id!==x.id).slice(0,4).map(card).join("")||P.slice(0,4).map(card).join("")}</div></section></div>`},
+blog:()=>`<div class="w" style="padding-top:20px">${crumb("Blog")}<h2>Blog</h2>${blogGrid(9)}</div>`,
+post:id=>{const b=BLOG.find(x=>x.id==id);if(!b)return R["404"]();return `<div class="w" style="padding-top:20px;max-width:800px">${crumb(`<a href="#/blog">Blog</a> / Post`)}<div class="box"><h2>${b.t}</h2><p style="color:var(--muted)">Blog · Digistore24x7</p><br><p>${b.x}</p><br><p class="note">Full article content would be migrated from the existing site.</p></div></div>`},
+cart:()=>`<div class="w" style="padding-top:20px">${crumb("Cart")}<h2>Shopping cart</h2>${cart.length?`<div class="lay"><div class="box">${cart.map(i=>{const x=gp(i);return `<div class="row">${im(x)}<div style="flex:1"><a href="#/product/${i}"><b>${x.n}</b></a><br><small>${x.c}</small></div><b>$${x.p}</b><a onclick="rc(${i})" style="color:var(--red)">✕</a></div>`}).join("")}</div>
+ <div class="box"><h3>Order summary</h3><div class="row"><span>Subtotal</span><b>$${tot()}</b></div><div class="row"><span>Total</span><b style="font-size:1.3rem">$${tot()}</b></div><br><a class="btn p full" href="#/checkout">Proceed to checkout</a><br><a class="btn o full" href="#/products">Continue shopping</a></div></div>`:`<div class="box">Your cart is empty. <a href="#/products" style="color:var(--brand)">Browse products →</a></div>`}</div>`,
+wishlist:()=>`<div class="w" style="padding-top:20px">${crumb("Wishlist")}<h2>My wishlist</h2>${wish.length?`<div class="grid">${wish.map(i=>card(gp(i))).join("")}</div>`:`<div class="box">Your wishlist is empty. Tap ♡ on any product to save it.</div>`}</div>`,
+checkout:()=>{if(!cart.length)return R.cart();return `<div class="w" style="padding-top:20px">${crumb("Checkout")}<div class="lay"><div class="box"><h2>Billing &amp; payment</h2>
+ <label>Full name</label><input id="cn" value="${user?esc(user.name):''}"><label>Email (delivery address)</label><input id="ce" type="email" value="${user?esc(user.email):''}">
+ <label>Payment method</label><div class="pay">${["Card","UPI","PayPal","Stripe"].map(m=>`<a class="${m===payM?'on':''}" onclick="switchPay('${m}')">${m}</a>`).join("")}</div>
+ ${payM==="Card"||payM==="Stripe"?`<input placeholder="Demo card number (use 4242424242424242)"><input placeholder="MM/YY · CVC (demo only)">`:payM==="UPI"?`<input placeholder="yourname@upi">`:`<p class="note">PayPal approval is simulated in this prototype.</p><br>`}
+ <p class="note">Demo checkout only. No money is charged. Review the <a href="#/terms">Terms and refund policy</a>.</p><br><a class="btn p full" onclick="pay()">Pay $${tot()}</a></div>
+ <div class="box"><h3>Your order</h3>${cart.map(i=>`<div class="row"><span>${gp(i).n}</span><b>$${gp(i).p}</b></div>`).join("")}<div class="row"><b>Total</b><b>$${tot()}</b></div></div></div></div>`},
+account:()=>{if(!user)return authView("login");
+ return `<div class="w" style="padding-top:20px">${crumb("My account")}<div class="two"><div class="side"><b>Hello, ${esc(user.name)}</b><br><small>${esc(user.email)}</small><hr style="margin:10px 0;border:0;border-top:1px solid var(--line)"><a class="on">Orders &amp; downloads</a><a href="#/wishlist">Wishlist</a><a href="#/cart">Cart</a><a onclick="logout()">Log out</a></div>
+ <div class="box"><h2>Orders &amp; downloads</h2>${orders.filter(o=>o.em.toLowerCase()===user.email.toLowerCase()).length?orders.filter(o=>o.em.toLowerCase()===user.email.toLowerCase()).map(o=>`<div class="box" style="margin-bottom:12px"><b>Order ${o.id}</b> <span class="ok">· Demo paid · Delivery address: ${esc(o.em)}</span>${o.items.map(i=>`<div class="row">${im(gp(i))}<span style="flex:1">${gp(i).n}</span><a class="dl" onclick="toast('Download started (demo)')">Download</a></div>`).join("")}<a onclick="toast('Email resend simulated')" style="color:var(--brand);font-size:.85rem">Resend delivery email</a></div>`).join(""):`<p class="note">No orders yet. Completed purchases and their download links will appear here.</p>`}</div></div></div>`},
+signup:()=>authView("signup"),login:()=>authView("login"),
+contact:()=>`<div class="w" style="padding-top:20px">${crumb("Contact us")}<div class="lay"><div class="box"><h2>Contact us</h2><p>We are available 24×7.</p><br><label for="contactName">Name</label><input id="contactName"><label for="contactEmail">Email</label><input id="contactEmail" type="email"><label for="contactSubject">Subject</label><input id="contactSubject"><label for="contactMessage">Message</label><textarea id="contactMessage" rows="5"></textarea><a class="btn p" onclick="contactDemo()">Send message</a></div>
+ <div class="box"><h3>Get in touch</h3><br><p><b>Address</b><br>B2202, ITower Exente, Hosur Road, Electronic City, Bengaluru 560100, Karnataka, India</p><br><p><b>Phone / WhatsApp</b><br><a href="https://wa.me/919836306669" target="_blank" rel="noopener">+91 9836306669</a><br><a href="tel:+917002251591">+91 7002251591</a></p><br><p><b>Email</b><br><a href="mailto:support@digistore24x7.com">support@digistore24x7.com</a></p></div></div></div>`,
+about:()=>info("About us","DigiStore24x7 launched in 2023 and is based in Bangalore, India. It focuses exclusively on digital downloads: e-books, courses, software and more, with instant access after purchase. It is not affiliated with Digistore24.com."),
+terms:()=>info("Terms & Privacy","Prototype placeholder. Final Terms, Refund Policy and Privacy Policy will be migrated and reconciled (single consistent refund window, completed governing-law clause)."),
+"404":()=>info("Page not found","Sorry, we couldn't find that page.")};
+function info(t,x){return `<div class="w" style="padding-top:20px;max-width:800px">${crumb(t)}<div class="box"><h2>${t}</h2><p>${x}</p></div></div>`}
+function blogGrid(n){return `<div class="bg">${BLOG.slice(0,n).map(b=>`<a class="bl" href="#/post/${b.id}">${bim(b)}<div><small>Blog</small><h3>${b.t}</h3><p style="color:var(--muted);font-size:.88rem">${b.x.slice(0,90)}…</p></div></a>`).join("")}</div>`}
+function authView(m){return `<div class="auth box"><div class="tabs"><a class="${m=='login'?'on':''}" href="#/login">Login</a><a class="${m=='signup'?'on':''}" href="#/signup">Sign up</a></div>
+ ${m=='signup'?`<label>Full name</label><input id="an">`:""}<label>Email</label><input id="ae" type="email"><label>Password</label><input id="ap" type="password">
+ ${m=='login'?`<p style="text-align:right;font-size:.85rem"><a style="color:var(--brand)" onclick="resetDemo()">Forgot password?</a></p><br>`:`<p class="note"><label class="check"><input type="checkbox" id="agree"> I accept the <a href="#/terms">Terms of Service and Privacy Policy</a>.</label></p><br>`}
+ <a class="btn p full" onclick="auth('${m}')">${m=='login'?'Login':'Create account'}</a></div>`}
+function auth(m){const e=$("ae").value.trim(),n=m=="signup"?$("an").value.trim():e.split("@")[0];if(!validEmail(e)||!n||$("ap").value.length<6){toast("Enter a valid email, name (if signing up) and password of at least 6 characters");return}if(m==="signup"&&!$("agree").checked){toast("Please accept the terms");return}
+ user={name:n,email:e};V("user",user);badges();toast(m=="login"?"Logged in":"Account created");location.hash="#/account"}
+function logout(){user=null;V("user",null);badges();location.hash="#/"}
+function pay(){const em=$("ce").value.trim();if(!$("cn").value.trim()||!validEmail(em)){toast("Enter your full name and a valid email");return}if(!cart.length)return;const o={id:"DS"+Math.floor(10000+Math.random()*89999),items:[...cart],em};
+ orders.unshift(o);V("orders",orders);if(!user||user.email.toLowerCase()!==em.toLowerCase()){user={name:$("cn").value.trim(),email:em};V("user",user)}cart=[];V("cart",cart);badges();
+ $("app").innerHTML=`<div class="w auth box" style="text-align:center"><h2 class="ok">✔ Demo payment successful</h2><p>Order <b>${o.id}</b> confirmed. A delivery email would be sent to <b>${esc(em)}</b>.</p><br><div class="note" style="text-align:left"><b>📧 Your Digistore24x7 order ${o.id}</b>${o.items.map(i=>`<br>${gp(i).n} – <span style="color:var(--brand)">Download link</span>`).join("")}</div><br><a class="btn p full" href="#/account">Go to my downloads</a></div>`}
+function enhance(){document.querySelectorAll('a[onclick]:not([href])').forEach(a=>{a.setAttribute('role','button');a.tabIndex=0;a.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();a.click()}}});document.querySelectorAll('.wh').forEach(b=>{b.setAttribute('aria-label',b.classList.contains('on')?'Remove from wishlist':'Add to wishlist');b.setAttribute('aria-pressed',b.classList.contains('on'))});document.querySelectorAll('#app label').forEach(l=>{const i=l.nextElementSibling;if(i&&i.matches('input,textarea')){if(!i.id)i.id='field-'+Math.random().toString(36).slice(2);l.htmlFor=i.id}});document.querySelectorAll('.ic a').forEach((a,i)=>a.setAttribute('aria-label',['My account','Wishlist','Cart'][i]));document.querySelectorAll('#app .crumb').forEach(c=>{if(!c.querySelector('.back')){const a=document.createElement('a');a.className='back';a.href='#/products';a.textContent='← Back';a.onclick=e=>{if(history.length>1&&document.referrer.startsWith(location.origin)){e.preventDefault();history.back()}};c.prepend(a)}})}
+function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)}
+function switchPay(m){const n=$("cn").value,e=$("ce").value;payM=m;route(false);$("cn").value=n;$("ce").value=e}
+function resetDemo(){if(!validEmail($("ae").value.trim()))return toast("Enter a valid email first");toast("Password reset simulated; no email sent")}
+function contactDemo(){if(!$("contactName").value.trim()||!validEmail($("contactEmail").value.trim())||!$("contactSubject").value.trim()||!$("contactMessage").value.trim())return toast("Complete all fields with a valid email");toast("Message submitted in demo; no email sent")}
+function route(scroll=true){const h=location.hash.slice(2)||"";const [path,qs]=h.split("?");const [k,arg]=path.split("/");const q=new URLSearchParams(qs||"");
+ nav(k);badges();const f=Object.hasOwn(R,k)?R[k]:null;$("app").innerHTML=f?f(k==="product"||k==="post"?arg:q):R["404"]();enhance();if(scroll)window.scrollTo(0,0)}
+addEventListener("hashchange",()=>route());route();
+</script>
+</body>
+</html>
